@@ -11,9 +11,9 @@ Python v3.13+
 
 ## Installation
 
-- Clone repository or download zipped repo.
-- Rename the example_config.ini to config.ini
-- Edit the config.ini with your servers information
+* Clone repository or download zipped repo.
+* Rename the example_config.ini to config.ini
+* Edit the config.ini with your servers information
 
 ## Usage
 

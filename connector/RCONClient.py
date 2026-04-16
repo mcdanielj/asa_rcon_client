@@ -1,6 +1,7 @@
 import socket
 import struct
 
+
 class RCONClient:
     AUTH_FAILURE = -1
 
@@ -11,15 +12,13 @@ class RCONClient:
         self.password = password
         self.socket = None
         self.request_id = 0
-        #self.verbosity = verbosity if verbosity is not None else RCONClient.DEFAULT_VERBOSITY
         self.verbosity = verbosity
-        #self.timeout = timeout if verbosity is not None else RCONClient.DEFAULT_TIMEOUT
         self.timeout = timeout
 
     def __enter__(self):
         self.connect()
         if not self.login():
-            raise Exception("Authentication failed.")
+            raise Exception('Authentication failed.')
         return self
 
     def __exit__(self, exc_type, exc_value, traceback):
@@ -32,11 +31,11 @@ class RCONClient:
         try:
             self.socket.connect((self.host, self.port))
             if self.verbosity:
-              print("Connection established.")
+              print('Connection established.')
         except ConnectionRefusedError:
-            raise Exception("Server is not reachable. Connection refused.")
+            raise Exception('Server is not reachable. Connection refused.')
         except socket.error as e:
-            raise Exception(f"Socket error: {e}")
+            raise Exception(f'Socket error: {e}')
 
     def login(self):
         """Performs login/authentication with the RCON server using the provided password."""
@@ -45,10 +44,10 @@ class RCONClient:
             self.socket.send(packet)
             response = self._receive_response()
             if response['request_id'] == self.AUTH_FAILURE:
-                print("Authentication failed: Incorrect password.")
+                print('Authentication failed: Incorrect password.')
                 return False
             if self.verbosity:
-                 print("Authentication successful.")
+                print('Authentication successful.')
             return True
         return False
 
@@ -65,7 +64,7 @@ class RCONClient:
         if self.socket:
             self.socket.close()
             if self.verbosity:
-              print("Connection closed.")
+              print('Connection closed.')
 
     def _create_packet(self, request_type, body):
         """Creates a packet to be sent to the RCON server."""
@@ -80,13 +79,11 @@ class RCONClient:
         try:
             response_data = self.socket.recv(4096)
             if len(response_data) < 12:
-                raise Exception("Incomplete response received from the server.")
-
+                raise Exception('Incomplete response received from the server.')
             response_size, request_id, response_type = struct.unpack('<3i', response_data[:12])
             body = response_data[12:response_size + 4].decode('utf-8').strip()
             return {'size': response_size, 'request_id': request_id, 'type': response_type, 'body': body}
         except socket.timeout:
-            raise Exception("Socket timeout occurred while waiting for the response.")
+            raise Exception('Socket timeout occurred while waiting for the response.')
         except Exception as e:
-            raise Exception(f"Error receiving response: {e}")
-    
+            raise Exception(f'Error receiving response: {e}')
